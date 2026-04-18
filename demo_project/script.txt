@@ -1,0 +1,10 @@
+demo_calc.py 5 # Python function definition
+demo_calc.py 5 16 # Python summary calculation block
+DemoCalc.java 27 # Java main entry point
+DemoCalc.java 9 25 # Java calculation method block
+demo_calc.c 27 # C main function
+demo_calc.c 10 25 # C summary function block
+demo_calc.cpp 29 # C++ main function
+demo_calc.cpp 12 27 # C++ calculation block
+demo_calc.js 27 # JavaScript summary call
+demo_calc.js 4 25 # JavaScript calculation block

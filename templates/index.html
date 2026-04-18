@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Slide Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body data-target-folder="{{ target_folder }}">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-heading">
+          <div>
+            <h1>Explorer</h1>
+          </div>
+          <span class="sidebar-badge">Read Only</span>
+        </div>
+
+        <div class="folder-card">
+          <p class="folder-label">Source Folder</p>
+          <p class="folder-value" id="folder-label"></p>
+        </div>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <span>Files</span>
+            <span id="file-count" class="section-count">0</span>
+          </div>
+          <div id="file-list" class="file-list" aria-label="Source files"></div>
+        </section>
+
+        <section class="theme-card" aria-label="Theme selection">
+          <label class="theme-label" for="theme-select">Theme</label>
+          <select id="theme-select" class="theme-select">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="titlebar">
+          <div class="titlebar-copy">
+            <h2>Code Presentation Viewer</h2>
+          </div>
+
+          <div class="titlebar-actions">
+            <button id="reload-script" class="nav-button" type="button">Reload Script</button>
+            <button id="reset-step" class="nav-button" type="button">Reset</button>
+            <a class="nav-button" href="/remote" target="_blank" rel="noopener noreferrer">
+              Remote
+            </a>
+            <button id="prev-step" class="nav-button" type="button">Prev</button>
+            <button id="next-step" class="nav-button primary" type="button">Next</button>
+          </div>
+        </header>
+
+        <section id="warning-banner" class="warning-banner hidden" aria-live="polite"></section>
+
+        <section class="editor-frame">
+          <div id="tabs" class="tabs" aria-label="Open files"></div>
+          <div id="empty-state" class="empty-state hidden">
+            <p class="empty-title">No file selected</p>
+            <p class="empty-copy">Point the Flask app at a folder with source files to begin.</p>
+          </div>
+          <div id="editor" class="editor-pane" aria-label="Code viewer"></div>
+        </section>
+
+        <footer class="status-bar">
+          <div class="status-left">
+            <span id="current-file-status">No file loaded</span>
+            <span class="status-separator"></span>
+            <span id="step-status">No script step</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='presentation-sync.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

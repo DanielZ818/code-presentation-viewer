@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Presentation Remote</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body data-target-folder="{{ target_folder }}">
+    <div class="remote-layout">
+      <header class="remote-header">
+        <div>
+          <h1 class="remote-title">Presenter Remote</h1>
+        </div>
+
+        <div class="remote-header-actions">
+          <a class="nav-button" href="/" target="_blank" rel="noopener noreferrer">
+            Open Editor
+          </a>
+          <button id="remote-reload" class="nav-button" type="button">Reload Script</button>
+          <button id="remote-reset" class="nav-button" type="button">Reset</button>
+          <button id="remote-prev" class="nav-button" type="button">Prev</button>
+          <button id="remote-next" class="nav-button primary" type="button">Next</button>
+        </div>
+      </header>
+
+      <div class="remote-grid">
+        <section class="remote-panel remote-note-panel">
+          <div class="remote-meta">
+            <span id="remote-step-count">No script steps</span>
+            <span class="status-separator"></span>
+            <span id="remote-location">No active location</span>
+          </div>
+
+          <div class="remote-note-card">
+            <p class="folder-label">Current note</p>
+            <p id="remote-note" class="remote-note">
+              Open a script with steps to start presenting.
+            </p>
+          </div>
+
+          <div class="remote-details-grid">
+            <div class="folder-card remote-detail-card">
+              <p class="folder-label">Source folder</p>
+              <p id="remote-folder" class="folder-value"></p>
+            </div>
+
+            <div class="folder-card remote-detail-card">
+              <p class="folder-label">Script line</p>
+              <p id="remote-script-line" class="folder-value">-</p>
+            </div>
+          </div>
+
+          <section id="remote-warning-banner" class="warning-banner hidden" aria-live="polite"></section>
+        </section>
+
+        <aside class="remote-panel remote-list-panel">
+          <div class="section-heading">
+            <span>Script Steps</span>
+            <span id="remote-step-total" class="section-count">0</span>
+          </div>
+          <div id="remote-step-list" class="remote-step-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='presentation-sync.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='remote.js') }}" defer></script>
+  </body>
+</html>
